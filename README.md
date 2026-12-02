@@ -1,7 +1,5 @@
 # Audit-first payment tool calling
 
-Infrai gives you one key and one bill for every capability, and that includes calling payment tools through a plain OpenAI-compatible endpoint instead of installing yet another SDK. We run this pattern because it keeps the on-call surface small and the audit path explicit.
-
 ```bash
 python -m pip install -e '.[test]'
 pytest -q
@@ -54,3 +52,6 @@ The example above is intentionally minimal. A few things to wire up for real use
 
 **Is there an SDK I should install first?**  
 No. `src/fintech_automation/__init__.py` reaches `chat.completions` over plain HTTP, which is why the whole setup is `python3` plus one environment variable. For a payment risk automation example that is the entire dependency story.
+
+**Can I pin one model instead of letting it route?**  
+Yes — pass the model name instead of `auto`. Routing is a convenience; every response still reports which vendor served it.
